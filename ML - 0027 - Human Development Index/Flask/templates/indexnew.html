@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HDI Prediction</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #0a0a2e;
+            background-image: radial-gradient(ellipse at center, #1a1a4e 0%, #0a0a1e 70%);
+            color: white;
+            font-family: 'Fascinate Inline', 'Comic Sans MS', cursive;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: rgba(0,0,0,0.5);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a {
+            color: #00cfff;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #ff4444;
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255,68,68,0.5);
+        }
+        h3 {
+            color: #aaa;
+            font-weight: normal;
+            font-family: Arial, sans-serif;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 14px 20px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(0,207,255,0.3);
+            border-radius: 30px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus {
+            border-color: #00cfff;
+            background: rgba(255,255,255,0.12);
+        }
+        .form-input option {
+            background: #1a1a4e;
+            color: white;
+        }
+        select.form-input {
+            cursor: pointer;
+        }
+        .logbtn {
+            width: 200px;
+            padding: 14px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        }
+        .logbtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102,126,234,0.7);
+        }
+        .bor {
+            margin-top: 15px;
+            min-height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div></div>
+        <div>
+            <a href="/Prediction">Predict</a>
+            <a href="/Home">Home</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1><b>Human Development Index</b></h1>
+        <h3>A machine learning web application using Flask</h3>
+
+        <br><br><br><br>
+        <form class="main" action="/predict" method="post">
+            <br>
+            <center>
+                <select id="Country" name="country" class="form-input">
+                    <option value="">Select the name of the Country</option>
+                    <option value="0">Afghanistan</option>
+                    <option value="8">Australia</option>
+                    <option value="13">Bangladesh</option>
+                    <option value="31">Canada</option>
+                    <option value="76">India</option>
+                    <option value="87">Japan</option>
+                    <option value="101">Mexico</option>
+                    <option value="118">Poland</option>
+                    <option value="139">South Africa</option>
+                    <option value="143">Sweden</option>
+                    <option value="148">Thailand</option>
+                    <option value="153">Turkey</option>
+                    <option value="160">United Kingdom</option>
+                    <option value="161">United States</option>
+                </select>
+            </center>
+
+            <input class="form-input" type="text" name="Life expectancy"
+                   placeholder="Enter life expectancy rate (range 50-89)">
+
+            <input class="form-input" type="text" name="Mean years of schooling"
+                   placeholder="Enter Mean years of schooling (range 1-15)">
+
+            <input class="form-input" type="text" name="Gross national income (GNI) per capita"
+                   placeholder="Enter GNI (range 2000-180000)">
+
+            <input class="form-input" type="text" name="Internet users"
+                   placeholder="Enter the number of internet users">
+            <br>
+            <center>
+                <input type="submit" class="logbtn" value="Predict">
+            </center>
+            <div class="bor">
+                <center><b><font color="white" size=5>{{ showcase }}</font></b></center>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

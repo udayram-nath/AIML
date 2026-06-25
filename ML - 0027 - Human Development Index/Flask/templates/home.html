@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Human Development Index</title>
+    <style>
+        body {
+            background-color: #0a0a2e;
+            background-image: radial-gradient(ellipse at center, #1a1a4e 0%, #0a0a1e 70%);
+            color: white;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            background: rgba(0,0,0,0.5);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .navbar a {
+            color: #00cfff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .navbar a:hover {
+            color: #ff4081;
+        }
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+        .hero h1 {
+            font-size: 3em;
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255,68,68,0.5);
+            margin-bottom: 10px;
+        }
+        .hero h2 {
+            font-size: 1.2em;
+            color: #aaa;
+            font-weight: normal;
+            margin-bottom: 40px;
+        }
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 40px 60px;
+            line-height: 1.8;
+            color: #ccc;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+        .predict-btn {
+            display: block;
+            width: 200px;
+            margin: 40px auto;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        }
+        .predict-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102,126,234,0.7);
+            color: white;
+        }
+        /* Particle background effect */
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: rgba(0,207,255,0.6);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10px) translateX(50px); opacity: 0; }
+        }
+        .main-content { position: relative; z-index: 1; }
+    </style>
+</head>
+<body>
+    <!-- Particle background -->
+    <div class="particles" id="particles"></div>
+
+    <div class="main-content">
+        <div class="navbar">
+            <div></div>
+            <div>
+                <a href="/Prediction">Predict</a>
+                <a href="/Home">Home</a>
+            </div>
+        </div>
+
+        <div class="hero">
+            <h1><b>Human Development Index</b></h1>
+            <h2>A machine learning web application using Flask</h2>
+        </div>
+
+        <div class="content">
+            <p>
+                The Human Development Index (HDI) is a statistical composite index of life expectancy,
+                education, and per capita income indicators, which are used to rank countries into four tiers:
+                Very High, High, Medium & Low of human development. A country achieves a higher HDI when its
+                population enjoys a longer lifespan, better educational attainment, and a higher Gross National
+                Income (GNI PPP) per capita.
+            </p>
+            <p>
+                The HDI was developed to emphasize that people and their capabilities should be the primary
+                measure of a country's development rather than economic growth alone. It provides a broader
+                perspective on development by considering health, education, and living standards together.
+                The index is widely used by governments, researchers, policymakers, and international
+                organizations to evaluate progress, compare countries, and identify areas requiring improvement.
+            </p>
+            <p>
+                The HDI can also be used to question national policy choices, asking how two countries with the
+                same level of GNI per capita can end up with different human development outcomes. Our model
+                will predict the HDI score of a country and will also tell under which category it will be
+                falling (Very High, High, Medium or Low).
+            </p>
+
+            <a href="/Prediction" class="predict-btn">🔍 Predict HDI</a>
+        </div>
+    </div>
+
+    <script>
+        // Create particle effect
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 80; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+            container.appendChild(p);
+        }
+    </script>
+</body>
+</html>

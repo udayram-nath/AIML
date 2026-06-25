@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HDI Prediction Result</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #0a0a2e;
+            background-image: radial-gradient(ellipse at center, #1a1a4e 0%, #0a0a1e 70%);
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background: rgba(0,0,0,0.5);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a {
+            color: #00cfff;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        .result-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #ff4444;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255,68,68,0.5);
+            font-family: 'Comic Sans MS', cursive;
+        }
+        .subtitle {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 60px;
+        }
+        .result-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(0,207,255,0.3);
+            border-radius: 20px;
+            padding: 50px 60px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 0 40px rgba(0,207,255,0.1);
+        }
+        .result-label {
+            font-size: 1.1em;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+        .result-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #00cfff;
+            text-shadow: 0 0 15px rgba(0,207,255,0.5);
+            margin-bottom: 30px;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 16px;
+            margin-top: 40px;
+            transition: transform 0.3s;
+        }
+        .back-btn:hover {
+            transform: scale(1.05);
+            color: white;
+        }
+        .hdi-badge {
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .very-high { background: rgba(0,200,100,0.2); border: 1px solid #00c864; color: #00c864; }
+        .high { background: rgba(0,150,255,0.2); border: 1px solid #0096ff; color: #0096ff; }
+        .medium { background: rgba(255,200,0,0.2); border: 1px solid #ffc800; color: #ffc800; }
+        .low { background: rgba(255,68,68,0.2); border: 1px solid #ff4444; color: #ff4444; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div></div>
+        <div>
+            <a href="/Prediction">Predict Again</a>
+            <a href="/Home">Home</a>
+        </div>
+    </div>
+
+    <div class="result-container">
+        <h1>Human Development Index</h1>
+        <p class="subtitle">A machine learning web application using Flask</p>
+
+        <div class="result-card">
+            <p class="result-label">Prediction Result:</p>
+            <div class="result-value">{{ prediction_text }}</div>
+            <p style="color:#888; font-size:13px;">Based on your input parameters, the HDI category has been determined above.</p>
+        </div>
+
+        <a href="/Prediction" class="back-btn">🔄 Predict Again</a>
+    </div>
+</body>
+</html>
